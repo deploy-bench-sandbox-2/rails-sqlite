@@ -1,0 +1,32 @@
+<h1>Guestbook</h1>
+
+<% if notice %>
+  <p class="notice"><%= notice %></p>
+<% end %>
+
+<%= form_with model: @entry, url: entries_path do |form| %>
+  <% if @entry.errors.any? %>
+    <ul class="errors">
+      <% @entry.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+  <p>
+    <%= form.label :name %><br>
+    <%= form.text_field :name %>
+  </p>
+  <p>
+    <%= form.label :message %><br>
+    <%= form.text_area :message, rows: 4 %>
+  </p>
+  <p><%= form.submit "Sign" %></p>
+<% end %>
+
+<% @entries.each do |entry| %>
+  <article>
+    <h2><%= entry.name %></h2>
+    <p><%= entry.message %></p>
+    <small><%= entry.created_at.utc.strftime("%Y-%m-%d %H:%M UTC") %></small>
+  </article>
+<% end %>
